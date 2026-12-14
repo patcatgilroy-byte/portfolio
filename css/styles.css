@@ -1,0 +1,276 @@
+/* Import Google Fonts directly in CSS (no HTML changes needed) */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap');
+
+/* ===== GLOBAL STYLES (g-) ===== */
+
+:root {
+  /* Colours */
+  --navy: #f1f5f9;
+  --page: #0b1120;
+  --card: #1e293b;
+  --line: #334155;
+  --muted: #94a3b8;
+  --ink-on-light: #0b1120;
+  --blue: #38bdf8;
+  --purple: #818cf8;
+  --coral: #34d399;
+
+  /* Font Roles */
+  --font-heading: 'Space Grotesk', Arial, sans-serif;
+  --font-body: 'Plus Jakarta Sans', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+a { color: var(--navy); }
+
+/* Headings & Logo get the Display Font */
+h1, h2, h3, .g-logo {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+h1 { margin: 0; font-size: 2.25rem; line-height: 1.2; }
+h2 { margin: 0 0 1.25rem; font-size: 1.65rem; }
+h3 { margin: 0 0 1rem; font-size: 1.3rem; }
+
+/* Centres the site */
+.g-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 77rem);
+  justify-content: center;
+  padding: 2rem 1.5rem 3rem;
+}
+
+/* Header with a crisp accent divider */
+.g-header {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--line);
+  box-shadow: inset 0 -2px 0 var(--blue);
+}
+
+.g-logo { font-size: 2.25rem; font-weight: 700; text-decoration: none; }
+
+/* Small spaced label above the name (Monospace) */
+.g-logo::before {
+  content: "WEBD1000 Portfolio";
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.g-nav {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 0.75rem;
+}
+
+/* Pill links and buttons */
+.g-nav a,
+.g-button {
+  padding: 0.65rem 1.15rem;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.g-nav a:hover,
+.g-button:hover { text-decoration: underline; }
+
+.g-nav .g-current,
+.g-button {
+  background: var(--navy);
+  color: var(--ink-on-light);
+}
+
+/* Sharper architectural card */
+.g-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.6rem;
+}
+
+.g-card h3 {
+  margin: 0 0 0.45rem;
+}
+
+.g-card p {
+  margin: 0 0 1.25rem;
+}
+
+/* Project cards */
+.g-sample-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.5rem;
+}
+
+.g-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 1.1rem;
+}
+
+/* Tags get the Monospace Font */
+.g-tags {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  align-self: end;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.g-tags li {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  padding: 0.2rem 0.75rem;
+}
+
+.g-footer {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+/* ===== PAGE AND SECTION STYLES (p- and s-) ===== */
+
+/* Spaced labels above each page's first section (Monospace) */
+#p-home #s-welcome::before,
+#p-resume #s-contact::before,
+#p-web #s-intro::before,
+#p-other #s-intro::before {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+#p-home #s-welcome::before { content: "Overview"; }
+#p-resume #s-contact::before { content: "Contact"; }
+#p-web #s-intro::before { content: "Web development"; }
+#p-other #s-intro::before { content: "Other courses"; }
+
+#p-home #s-welcome,
+#p-resume #s-contact,
+#p-web #s-intro,
+#p-other #s-intro { margin: 2rem 0; max-width: 52rem; }
+
+#p-web #s-intro h1,
+#p-other #s-intro h1,
+#p-resume #s-contact h1,
+#p-home #s-welcome h1 { font-size: 1.75rem; }
+
+#p-home #s-welcome img { display: none; }
+
+/* Home: three cards */
+#p-home #s-about .about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Wide coloured bars at the top of each card */
+#p-home #s-about .g-card::before {
+  content: "";
+  display: block;
+  width: 78%;
+  height: 0.9rem;
+  margin-bottom: 1.5rem;
+  border-radius: 999px;
+  background: var(--blue);
+}
+#p-home #s-about .g-card:nth-child(2)::before { background: var(--purple); }
+#p-home #s-about .g-card:nth-child(3)::before { background: var(--coral); }
+
+/* Resume */
+#p-resume #s-contact address { font-style: normal; }
+
+#p-resume #s-details .resume-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* Sample pages: keep tags at the bottom of each card */
+#p-web #s-samples .g-card,
+#p-other #s-samples .g-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+}
+
+/* Color-coded top accent borders on Other Samples cards */
+#p-other #s-samples .g-card:nth-child(1) {
+  border-top: 3px solid var(--blue);
+}
+
+#p-other #s-samples .g-card:nth-child(2) {
+  border-top: 3px solid var(--purple);
+}
+
+#p-other #s-samples .g-card:nth-child(3) {
+  border-top: 3px solid var(--coral);
+}
+
+#p-other #s-samples .g-tags li {
+  color: var(--navy);
+  border-color: var(--line);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 800px) {
+  .g-header { grid-template-columns: 1fr; }
+  .g-nav { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  #p-home #s-about .about-grid,
+  #p-resume #s-details .resume-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 450px) {
+  .g-shell { padding: 1rem; }
+  .g-logo { font-size: 1.75rem; }
+  .g-sample-grid { grid-template-columns: 1fr; }
+  .g-tags { grid-auto-flow: row; justify-items: start; }
+}
